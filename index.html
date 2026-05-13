@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>온보딩 가이드</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css"/>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0;}
+    body{background:#F7F8FA;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;min-height:100vh;}
+    .top-bar{background:#fff;border-bottom:1px solid #E5E7EB;padding:14px 24px;display:flex;align-items:center;gap:10px;}
+    .top-bar .logo{font-size:16px;font-weight:700;color:#111;}
+    .container{max-width:680px;margin:32px auto;padding:0 16px 60px;}
+    .seller-card{background:#fff;border:1px solid #E5E7EB;border-radius:12px;padding:20px 24px;margin-bottom:20px;}
+    .seller-name{font-size:18px;font-weight:600;color:#111;margin-bottom:4px;}
+    .seller-sub{font-size:13px;color:#6B7280;margin-bottom:14px;}
+    .prog-bar{height:6px;background:#E5E7EB;border-radius:99px;overflow:hidden;margin-bottom:6px;}
+    .prog-fill{height:100%;background:#16A34A;border-radius:99px;transition:width 0.5s ease;}
+    .prog-label{font-size:13px;color:#6B7280;}
+    .steps{display:flex;flex-direction:column;gap:8px;}
+    .card{background:#fff;border:1px solid #E5E7EB;border-radius:12px;overflow:hidden;transition:border-color 0.2s;}
+    .card.active{border-color:#3B82F6;}
+    .card.done{border-color:#16A34A;}
+    .card.locked{opacity:0.45;}
+    .card-head{display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer;user-select:none;}
+    .card.locked .card-head{cursor:default;}
+    .snum{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;flex-shrink:0;}
+    .snum.d{background:#DCFCE7;color:#15803D;}
+    .snum.a{background:#DBEAFE;color:#1D4ED8;}
+    .snum.l{background:#F3F4F6;color:#9CA3AF;}
+    .stitle{flex:1;font-size:14px;font-weight:500;color:#111;}
+    .card.locked .stitle{color:#9CA3AF;}
+    .sbadge{font-size:11px;padding:2px 8px;border-radius:99px;white-space:nowrap;font-weight:500;}
+    .bd{background:#DCFCE7;color:#15803D;}
+    .ba{background:#DBEAFE;color:#1D4ED8;}
+    .bl{background:#F3F4F6;color:#9CA3AF;}
+    .bx{background:#FEF3C7;color:#92400E;}
+    .chev{font-size:14px;color:#9CA3AF;transition:transform 0.2s;margin-left:4px;}
+    .card-body{padding:0 16px 18px 56px;display:none;}
+    .card-body.open{display:block;}
+    .step-desc{font-size:13px;color:#4B5563;line-height:1.7;margin-bottom:14px;}
+    .checklist{list-style:none;margin-bottom:16px;}
+    .checklist li{display:flex;align-items:flex-start;gap:8px;font-size:13px;color:#4B5563;padding:5px 0;line-height:1.5;border-bottom:1px solid #F3F4F6;}
+    .checklist li:last-child{border-bottom:none;}
+    .checklist li i{font-size:15px;color:#16A34A;flex-shrink:0;margin-top:1px;}
+    .img-slot{background:#F9FAFB;border:1.5px dashed #D1D5DB;border-radius:8px;height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;margin-bottom:16px;color:#9CA3AF;font-size:13px;}
+    .img-slot i{font-size:30px;}
+    .img-slot img{width:100%;height:100%;object-fit:contain;border-radius:8px;}
+    .done-msg{font-size:13px;color:#15803D;display:flex;align-items:center;gap:6px;}
+    .btn-ok{background:#1D4ED8;color:#fff;border:none;border-radius:8px;padding:10px 22px;font-size:13px;font-weight:500;cursor:pointer;display:flex;align-items:center;gap:6px;transition:background 0.15s;}
+    .btn-ok:hover{background:#1E40AF;}
+    .btn-ok:active{transform:scale(0.97);}
+    .btn-admin{background:#F9FAFB;color:#6B7280;border:1px solid #E5E7EB;border-radius:8px;padding:10px 22px;font-size:13px;cursor:default;display:flex;align-items:center;gap:6px;}
+    .notice-box{background:#FEF3C7;border:1px solid #FDE68A;border-radius:8px;padding:10px 14px;font-size:13px;color:#92400E;margin-bottom:14px;display:flex;align-items:flex-start;gap:8px;}
+    .guide-box{background:#fff;border:1px solid #E5E7EB;border-radius:12px;overflow:hidden;margin-top:16px;}
+    .guide-head{display:flex;align-items:center;gap:10px;padding:14px 16px;cursor:pointer;}
+    .guide-tag{font-size:11px;background:#ECFDF5;color:#065F46;padding:2px 8px;border-radius:99px;font-weight:500;}
+    .guide-content{padding:14px 16px;font-size:13px;color:#4B5563;line-height:1.7;display:none;border-top:1px solid #F3F4F6;}
+    .guide-content.open{display:block;}
+    .complete-banner{background:#DCFCE7;border:1px solid #86EFAC;border-radius:12px;padding:24px;text-align:center;margin-bottom:20px;display:none;}
+    .complete-banner .big{font-size:18px;font-weight:600;color:#14532D;margin-bottom:4px;}
+    .complete-banner .small{font-size:13px;color:#15803D;}
+    .loading{text-align:center;padding:60px;color:#6B7280;font-size:14px;}
+    .error-box{background:#FEF2F2;border:1px solid #FECACA;border-radius:12px;padding:20px;text-align:center;color:#991B1B;font-size:14px;margin-bottom:20px;}
+  </style>
+</head>
+<body>
+
+<div class="top-bar">
+  <span class="logo">🚀 온보딩 가이드</span>
+</div>
+
+<div class="container">
+  <div class="complete-banner" id="banner">
+    <div class="big">🎉 온보딩이 완료되었습니다!</div>
+    <div class="small">모든 단계를 마쳤어요. 담당자가 곧 연락드릴 예정입니다.</div>
+  </div>
+
+  <div id="main">
+    <div class="loading">
+      <i class="ti ti-loader" style="font-size:28px;display:block;margin-bottom:8px"></i>
+      정보를 불러오는 중...
+    </div>
+  </div>
+</div>
+
+<script>
+// ============================
+// 🔧 여기에 Supabase 정보 입력
+// ============================
+const SUPABASE_URL = 'https://ksefkhleonzvcevqquwy.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_i6lz7QNS-15doHMZDLZ5cQ_qh8e8Kbt'; // 아까 복사한 키 붙여넣기
+const SLACK_WEBHOOK = 'YOUR_SLACK_WEBHOOK_HERE';  // 나중에 슬랙 연동 시 입력
+// ============================
+
+const STEPS = [
+  {
+    title: "시스템 정상 로그인 확인",
+    admin: false,
+    desc: "발급된 계정으로 첫 로그인을 완료해 주세요. 로그인 후 비밀번호를 반드시 변경해야 다음 단계로 진행할 수 있습니다.",
+    checks: [
+      "이메일로 발송된 임시 비밀번호로 로그인",
+      "마이페이지 > 비밀번호 변경 완료",
+      "로그인 주소 확인 (담당자가 별도 안내)"
+    ],
+    notice: null,
+    img: true
+  },
+  {
+    title: "구성원 추가",
+    admin: false,
+    desc: "함께 운영할 팀원 계정을 추가하고 권한을 설정해 주세요. 혼자 운영하신다면 이 단계는 건너뛰어도 됩니다.",
+    checks: [
+      "설정 > 팀원 관리 메뉴 진입",
+      "팀원 이메일 입력 후 초대 발송",
+      "역할 선택 (관리자 / 운영자)"
+    ],
+    notice: null,
+    img: true
+  },
+  {
+    title: "판매처 등록",
+    admin: false,
+    desc: "연동할 판매 채널을 등록해 주세요. 스마트스토어, 쿠팡 등 운영 중인 채널을 모두 추가해야 합니다.",
+    checks: [
+      "설정 > 판매처 관리 메뉴 진입",
+      "채널 선택 (스마트스토어 / 쿠팡 / 11번가 등)",
+      "API 키 또는 판매자 ID 입력 후 연동 확인"
+    ],
+    notice: null,
+    img: true
+  },
+  {
+    title: "풀필먼트 연동",
+    admin: false,
+    desc: "물류 시스템과 판매 채널을 연동합니다. 연동이 완료되어야 주문이 자동으로 처리됩니다.",
+    checks: [
+      "풀필먼트 > 연동 설정 메뉴 진입",
+      "등록된 판매처 선택 후 연동 활성화",
+      "테스트 주문으로 연동 정상 확인"
+    ],
+    notice: null,
+    img: true
+  },
+  {
+    title: "SKU 등록 + 연결상품 매핑",
+    admin: false,
+    desc: "판매할 상품의 SKU를 등록하고 각 판매 채널의 상품과 매핑해 주세요. 이 단계는 시간이 걸릴 수 있으니 천천히 진행해 주세요.",
+    checks: [
+      "상품 관리 > SKU 등록 메뉴 진입",
+      "상품명, 바코드(EAN/UPC), 규격(가로×세로×높이), 무게 입력",
+      "채널별 판매 상품 선택 후 SKU 매핑",
+      "매핑 완료 후 연결 상태 '정상' 확인",
+      "옵션 상품(색상/사이즈 등)은 각각 별도 SKU로 등록"
+    ],
+    notice: "SKU 등록 후 채널 상품과 매핑이 되어야 재고가 자동 연동됩니다. 매핑 누락 시 재고 오차가 발생할 수 있습니다.",
+    img: true
+  },
+  {
+    title: "초도 입고 패킹리스트 작성",
+    admin: false,
+    desc: "처음 입고할 상품 목록을 작성하고 제출해 주세요. 아래 입고 가이드를 먼저 확인하세요.",
+    checks: [
+      "입고 관리 > 패킹리스트 작성 메뉴 진입",
+      "입고 상품 및 수량 입력",
+      "입고 예정일 선택 (최소 3일 후)",
+      "패킹리스트 제출 완료"
+    ],
+    notice: null,
+    img: true
+  },
+  {
+    title: "입고하기",
+    admin: true,
+    desc: "작성한 패킹리스트에 따라 상품을 창고로 보내주세요. 상품 도착 후 담당자가 입고를 확인하고 완료 처리합니다 (1~2 영업일 소요).",
+    checks: [
+      "패킹리스트 출력 후 박스에 부착",
+      "SKU별 바코드 부착 확인",
+      "택배 또는 직접 입고로 창고 발송",
+      "운송장 번호를 담당자에게 전달"
+    ],
+    notice: "입고 확인은 담당자가 직접 처리합니다. 입고 후 1~2 영업일 내 완료 처리됩니다.",
+    img: false
+  },
+  {
+    title: "N배송 세팅",
+    admin: false,
+    desc: "출고 후 배송 정책과 묶음 배송 규칙을 설정해 주세요. 설정 후 실제 주문에 즉시 적용됩니다.",
+    checks: [
+      "배송 설정 > 배송 정책 메뉴 진입",
+      "기본 배송비 및 무료배송 기준 설정",
+      "묶음 배송 허용 여부 선택",
+      "도서산간 추가 배송비 설정"
+    ],
+    notice: null,
+    img: true
+  }
+];
+
+let sellerData = null;
+let stepsData = [];
+let openCard = 0;
+let token = null;
+
+// URL에서 token 읽기
+function getToken() {
+  const params = new URLSearchParams(window.location.search);
+  return params.get('token');
+}
+
+// Supabase fetch helper
+async function sbFetch(path, options = {}) {
+  const res = await fetch(`${SUPABASE_URL}/rest/v1/${path}`, {
+    headers: {
+      'apikey': SUPABASE_KEY,
+      'Authorization': `Bearer ${SUPABASE_KEY}`,
+      'Content-Type': 'application/json',
+      'Prefer': 'return=representation',
+      ...options.headers
+    },
+    ...options
+  });
+  if (!res.ok) throw new Error(await res.text());
+  const text = await res.text();
+  return text ? JSON.parse(text) : null;
+}
+
+// 판매자 정보 불러오기
+async function loadSeller() {
+  token = getToken();
+  const main = document.getElementById('main');
+
+  if (!token) {
+    main.innerHTML = `<div class="error-box">⚠️ 잘못된 링크입니다. 담당자에게 문의해 주세요.</div>`;
+    return;
+  }
+
+  try {
+    const sellers = await sbFetch(`sellers?token=eq.${token}&select=*`);
+    if (!sellers || sellers.length === 0) {
+      main.innerHTML = `<div class="error-box">⚠️ 판매자 정보를 찾을 수 없습니다. 담당자에게 문의해 주세요.</div>`;
+      return;
+    }
+    sellerData = sellers[0];
+
+    // 단계 데이터 불러오기
+    const steps = await sbFetch(`seller_steps?seller_id=eq.${sellerData.id}&order=step_number.asc&select=*`);
+    stepsData = steps || [];
+
+    renderPage();
+  } catch (e) {
+    main.innerHTML = `<div class="error-box">⚠️ 데이터를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.</div>`;
+    console.error(e);
+  }
+}
+
+// 현재 진행 단계 계산
+function getCurrentStep() {
+  for (let i = 0; i < STEPS.length; i++) {
+    const found = stepsData.find(s => s.step_number === i + 1);
+    if (!found || found.status !== 'done') return i;
+  }
+  return STEPS.length;
+}
+
+// Slack 알림 보내기
+async function sendSlack(stepTitle, sellerName, company) {
+  if (!SLACK_WEBHOOK || SLACK_WEBHOOK === 'YOUR_SLACK_WEBHOOK_HERE') return;
+  try {
+    await fetch(SLACK_WEBHOOK, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        text: `✅ *온보딩 완료 알림*\n판매자: ${company} ${sellerName}\n완료 단계: ${stepTitle}\n확인 후 다음 단계를 열어주세요!`
+      })
+    });
+  } catch(e) { console.log('Slack 알림 실패', e); }
+}
+
+// 단계 완료 처리
+async function completeStep(i) {
+  const current = getCurrentStep();
+  if (i !== current) return;
+
+  const btn = document.getElementById(`btn-${i}`);
+  if (btn) { btn.disabled = true; btn.textContent = '저장 중...'; }
+
+  try {
+    // Supabase에 저장
+    await sbFetch('seller_steps', {
+      method: 'POST',
+      body: JSON.stringify({
+        seller_id: sellerData.id,
+        step_number: i + 1,
+        status: 'done',
+        completed_at: new Date().toISOString()
+      })
+    });
+
+    // Slack 알림
+    await sendSlack(STEPS[i].title, sellerData.name, sellerData.company);
+
+    // 데이터 다시 불러오기
+    const steps = await sbFetch(`seller_steps?seller_id=eq.${sellerData.id}&order=step_number.asc&select=*`);
+    stepsData = steps || [];
+
+    const next = getCurrentStep();
+    openCard = next < STEPS.length ? next : -1;
+    renderPage();
+  } catch(e) {
+    alert('저장 중 오류가 발생했습니다. 다시 시도해 주세요.');
+    console.error(e);
+    if (btn) { btn.disabled = false; btn.textContent = '완료했어요'; }
+  }
+}
+
+function toggleCard(i) {
+  const current = getCurrentStep();
+  if (i > current) return;
+  openCard = openCard === i ? -1 : i;
+  renderPage();
+}
+
+function toggleGuide() {
+  const gb = document.getElementById('gb');
+  const gc = document.getElementById('gc');
+  const open = gb.classList.contains('open');
+  gb.classList.toggle('open');
+  gc.style.transform = open ? '' : 'rotate(180deg)';
+}
+
+function renderPage() {
+  const current = getCurrentStep();
+  const main = document.getElementById('main');
+
+  if (current === STEPS.length) {
+    document.getElementById('banner').style.display = 'block';
+  }
+
+  let html = `
+    <div class="seller-card">
+      <div class="seller-name">${sellerData.company} ${sellerData.name} 님</div>
+      <div class="seller-sub">단계를 순서대로 완료해 주세요. 완료한 단계는 자동으로 저장됩니다.</div>
+      <div class="prog-bar"><div class="prog-fill" style="width:${Math.round(current/STEPS.length*100)}%"></div></div>
+      <div class="prog-label">${current} / ${STEPS.length} 완료</div>
+    </div>
+    <div class="steps">
+  `;
+
+  STEPS.forEach((s, i) => {
+    const state = i < current ? 'done' : i === current ? 'active' : 'locked';
+    const isOpen = openCard === i && state !== 'locked';
+
+    let numEl = '', badge = '', chev = '', bodyHTML = '';
+
+    if (state === 'done') {
+      numEl = `<div class="snum d"><i class="ti ti-check"></i></div>`;
+      badge = `<span class="sbadge bd">완료</span>`;
+    } else if (state === 'active') {
+      numEl = `<div class="snum a">${i+1}</div>`;
+      badge = s.admin ? `<span class="sbadge bx">담당자 확인</span>` : `<span class="sbadge ba">진행 중</span>`;
+    } else {
+      numEl = `<div class="snum l">${i+1}</div>`;
+      badge = `<span class="sbadge bl"><i class="ti ti-lock"></i></span>`;
+    }
+
+    if (state !== 'locked') {
+      chev = `<i class="ti ti-chevron-down chev" style="transform:${isOpen ? 'rotate(180deg)' : ''}"></i>`;
+    }
+
+    if (state !== 'locked') {
+      const checks = s.checks.map(c => `<li><i class="ti ti-circle-check"></i>${c}</li>`).join('');
+      const imgSlot = s.img ? `<div class="img-slot"><i class="ti ti-photo"></i><span>스크린샷 / 이미지 (추후 추가)</span></div>` : '';
+      const notice = s.notice ? `<div class="notice-box"><i class="ti ti-alert-triangle" style="flex-shrink:0;margin-top:1px"></i>${s.notice}</div>` : '';
+
+      let actionBtn = '';
+      if (state === 'done') {
+        actionBtn = `<p class="done-msg"><i class="ti ti-circle-check"></i> 완료되었습니다.</p>`;
+      } else if (s.admin) {
+        actionBtn = `<button class="btn-admin"><i class="ti ti-clock"></i> 담당자 확인 후 완료 처리됩니다</button>`;
+      } else {
+        actionBtn = `<button class="btn-ok" id="btn-${i}" onclick="completeStep(${i})"><i class="ti ti-circle-check"></i> 완료했어요</button>`;
+      }
+
+      bodyHTML = `<div class="card-body${isOpen ? ' open' : ''}">
+        <p class="step-desc">${s.desc}</p>
+        ${notice}
+        ${imgSlot}
+        <ul class="checklist">${checks}</ul>
+        ${actionBtn}
+      </div>`;
+    }
+
+    const headClick = state !== 'locked' ? `onclick="toggleCard(${i})"` : '';
+    html += `<div class="card ${state}">
+      <div class="card-head" ${headClick}>${numEl}<span class="stitle">${s.title}</span>${badge}${chev}</div>
+      ${bodyHTML}
+    </div>`;
+  });
+
+  html += `</div>
+    <div class="guide-box">
+      <div class="guide-head" onclick="toggleGuide()">
+        <i class="ti ti-package" style="font-size:18px;color:#6B7280"></i>
+        <span style="flex:1;font-size:14px;font-weight:500;color:#111">입고 가이드</span>
+        <span class="guide-tag">상시 열람</span>
+        <i class="ti ti-chevron-down" id="gc" style="font-size:15px;color:#9CA3AF;transition:transform 0.2s"></i>
+      </div>
+      <div class="guide-content" id="gb">
+        <p style="margin-bottom:10px;font-weight:500;color:#111">패킹리스트 작성 규칙</p>
+        <ul class="checklist">
+          <li><i class="ti ti-point" style="color:#6B7280"></i>박스당 최대 15kg / 최대 규격 60×40×40cm</li>
+          <li><i class="ti ti-point" style="color:#6B7280"></i>상품별 바코드(SKU) 필수 부착</li>
+          <li><i class="ti ti-point" style="color:#6B7280"></i>입고 예약일 최소 3일 전 패킹리스트 제출</li>
+          <li><i class="ti ti-point" style="color:#6B7280"></i>혼합 SKU 박스 불가 — 박스당 단일 SKU 권장</li>
+        </ul>
+        <div style="background:#F9FAFB;border-radius:8px;padding:10px 14px;font-size:12px;color:#6B7280;">
+          <i class="ti ti-mail" style="font-size:14px;vertical-align:-2px;margin-right:4px"></i>문의: onboarding@yourco.com
+        </div>
+      </div>
+    </div>
+  `;
+
+  main.innerHTML = html;
+}
+
+loadSeller();
+</script>
+</body>
+</html>
