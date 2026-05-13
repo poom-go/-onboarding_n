@@ -265,14 +265,14 @@ function getCurrentStep() {
 
 // Slack 알림 보내기
 async function sendSlack(stepTitle, sellerName, company) {
-  if (!SLACK_WEBHOOK || SLACK_WEBHOOK === 'YOUR_SLACK_WEBHOOK_HERE') return;
   try {
-    await fetch(SLACK_WEBHOOK, {
+    await fetch(`${SUPABASE_URL}/functions/v1/slack-notify`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        text: `✅ *온보딩 완료 알림*\n판매자: ${company} ${sellerName}\n완료 단계: ${stepTitle}\n확인 후 다음 단계를 열어주세요!`
-      })
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${SUPABASE_KEY}`
+      },
+      body: JSON.stringify({ stepTitle, sellerName, company })
     });
   } catch(e) { console.log('Slack 알림 실패', e); }
 }
